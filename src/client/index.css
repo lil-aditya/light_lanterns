@@ -1,0 +1,284 @@
+@import '@fontsource-variable/fraunces';
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #0b1714;
+  --color-moss: #10211b;
+  --color-fern: #162c24;
+  --color-ivy: #23443a;
+  --color-sage: #a3bcae;
+  --color-mist: #7f9a8c;
+  --color-cream: #f4ecdb;
+  --color-ember: #ffbf5a;
+  --color-ember-deep: #e8902c;
+  --color-firefly: #8ef0d6;
+  --color-rose: #ff9b8a;
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ember);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.font-display {
+  font-variation-settings: 'SOFT' 60, 'WONK' 1;
+}
+
+/* ---- board ---- */
+
+.tg-board {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tg-board-play {
+  touch-action: none; /* expanded view only: the board owns drag gestures */
+  cursor: pointer;
+}
+
+.tg-board-preview {
+  pointer-events: none;
+}
+
+.tg-walker-idle .tg-ring {
+  animation: tg-ring 1.6s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tg-ring {
+  transition: opacity 0.2s;
+}
+
+@keyframes tg-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.tg-glow {
+  animation: tg-glow-in 0.6s ease-out both, tg-flicker 3.4s ease-in-out 0.6s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes tg-glow-in {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tg-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.86;
+  }
+  60% {
+    opacity: 0.95;
+  }
+}
+
+.tg-lantern-lit {
+  animation: tg-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+
+@keyframes tg-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tg-pulse {
+  animation: tg-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes tg-breathe {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.34;
+  }
+}
+
+.tg-flash {
+  animation: tg-flash 0.5s ease-out forwards;
+}
+
+@keyframes tg-flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.tg-highlight {
+  animation: tg-highlight 1.8s ease-out forwards;
+}
+
+@keyframes tg-highlight {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.tg-march {
+  animation: tg-march 1.2s linear infinite;
+}
+
+@keyframes tg-march {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.tg-crowd {
+  animation: tg-fade 1.2s ease-out both;
+}
+
+@keyframes tg-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- ui ---- */
+
+.tg-shake {
+  animation: tg-shake 0.35s ease-in-out;
+}
+
+@keyframes tg-shake {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.tg-rise {
+  animation: tg-rise 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes tg-rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.tg-sky {
+  background:
+    radial-gradient(120% 70% at 50% 0%, #1b3a30 0%, transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, #2a2414 0%, transparent 55%), var(--color-night);
+}
+
+.tg-firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-firefly);
+  box-shadow: 0 0 10px 3px rgb(142 240 214 / 0.55);
+  animation: tg-drift 9s ease-in-out infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes tg-drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(18px, -26px);
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-10px, -48px);
+    opacity: 0;
+  }
+}
+
+.tg-skeleton {
+  background: linear-gradient(100deg, #12251e 30%, #1a3229 50%, #12251e 70%);
+  background-size: 200% 100%;
+  animation: tg-shimmer 1.4s linear infinite;
+}
+
+@keyframes tg-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
