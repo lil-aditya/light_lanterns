@@ -1,0 +1,34 @@
+<!doctype html>
+<html><body style="margin:0;background:transparent">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#21463a"/><stop offset="0.6" stop-color="#10241d"/><stop offset="1" stop-color="#08130f"/>
+    </radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffc864" stop-opacity="0.75"/><stop offset="0.45" stop-color="#ffad3b" stop-opacity="0.22"/><stop offset="1" stop-color="#ffad3b" stop-opacity="0"/></radialGradient>
+    <clipPath id="clip"><rect width="1024" height="1024" rx="0"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <g stroke="#1a3529" stroke-width="4" opacity="0.6">
+      <path d="M0 256H1024M0 512H1024M0 768H1024M256 0V1024M512 0V1024M768 0V1024"/>
+    </g>
+    <circle cx="640" cy="400" r="420" fill="url(#glow)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M128 1100 V768 H384 V512 H640 V256 H896 V-80" stroke="#20160c" stroke-opacity="0.6" stroke-width="150"/>
+      <path d="M128 1100 V768 H384 V512 H640 V256 H896 V-80" stroke="#c9a66d" stroke-width="104"/>
+      <path d="M128 1100 V768 H384 V512 H640 V256 H896 V-80" stroke="#f0d9a8" stroke-width="20" stroke-dasharray="0.1 60"/>
+    </g>
+    <g transform="translate(640 400) scale(4.6) translate(-50 -50)">
+      <ellipse cx="50" cy="90" rx="22" ry="6" fill="#000" opacity="0.35"/>
+      <rect x="46.5" y="58" width="7" height="32" rx="2" fill="#5a4128"/>
+      <path d="M28 28 L50 10 L72 28 Z" fill="#a8702f"/>
+      <rect x="30" y="26" width="40" height="36" rx="9" fill="#ffe2a0" stroke="#ffad3b" stroke-width="5"/>
+      <circle cx="50" cy="44" r="9" fill="#fffaf0"/>
+    </g>
+    <g fill="#8ef0d6">
+      <circle cx="210" cy="300" r="9" opacity="0.9"/><circle cx="860" cy="760" r="7" opacity="0.7"/><circle cx="300" cy="560" r="6" opacity="0.6"/>
+    </g>
+  </g>
+</svg>
+</body></html>
